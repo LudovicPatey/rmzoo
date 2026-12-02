@@ -140311,3 +140311,137 @@
     date: 2026-11-28
     by: ludovic
     note: "Entered in data/results/contributed.yaml: immediate from the definitions."
+- id: contrib-00-0003-0351-3058-bd2394-1
+  kind: result
+  status: done
+  date: 2026-11-30
+  origin: contributed
+  result:
+    type: implication
+    from: stcn
+    to: sort
+    over: w
+  argument: "simple reduction: given an instance p of SORT, build the set {i : (\\forall j>i)(j=1)}. sTC_N returns the information on whether this set is empty (in which case SORT(p)=0^\\omega) or a bound for the stage when all the zeroes have appeared in p (then we can just count)."
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-11-30T152736Z-0000-0003-0351-3058-bd2394
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: b16a8082f1c7
+  decision:
+    date: 2026-12-02
+    by: ludovic
+    note: Entered in data/results/contributed.yaml with the argument.
+- id: contrib-00-0003-0351-3058-eaa4c1-1
+  kind: result
+  status: done
+  date: 2026-11-30
+  origin: contributed
+  result:
+    type: separation
+    from: sigma11-wkl
+    to: pi11bound
+    over: w
+  ref: dauriackihara2021
+  loc: Cor. 3.19
+  argument: Pi11-Bound is equivalent to Sigma11-C_N^cof (i.e. Sigma11-cofinite choice on \mathbb{N}). Cor. 3.19 of anglesdauriackihara shows that the parallelization of Sigma11-C_N^aof (all or finite) is not Weihrauch-above the parallelization of Pi11-Bound. At the same time, Sigma11-C_2 \le_W Sigma11-C_N^aof, hence the parallelization of Sigma11-C_N^aof is above Sigma11-WKL
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-11-30T154651Z-0000-0003-0351-3058-eaa4c1
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 3f128713a322
+  decision:
+    date: 2026-12-02
+    by: ludovic
+    note: Entered in data/results/contributed.yaml; the corollary is 3.23 in our copy of dauriackihara2021.
+- id: contrib-00-0003-0351-3058-2ed383-1
+  kind: result
+  status: done
+  date: 2026-12-01
+  origin: contributed
+  result:
+    type: property
+    statement: pi11bound
+    property: parallelizable
+    value: false
+  ref: soldavalenti2022
+  loc: proof of prop. 5.21
+  argument: The parallelization of Pi11-Bound is Weihrauch above UC_Baire (gohpaulyvalenti2021, proof of prop. 5.21). This is not in the database and should be added as well. This implies that Pi11-bound is not parallelizable
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-01T111128Z-0000-0003-0351-3058-2ed383
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 5f7ab867feef
+  decision:
+    date: 2026-12-02
+    by: ludovic
+    note: UC_NN ≤W par(Π¹₁-Bound) entered from gohpaulyvalenti2021, proof of Prop. 5.21; non-parallelizability is derived.
+- id: contrib-00-0003-0351-3058-32d151-1
+  kind: result
+  status: done
+  date: 2026-12-01
+  origin: contributed
+  result:
+    type: separation
+    from: pi11bound
+    to: ivt
+    over: w
+  argument: |-
+    simple diagonalization: Suppose $\Phi,\Psi$ witness
+    $\mathrm{CC}_{[0,1]} \leq_{\mathrm W} \Pi^1_1\text{-}\mathrm{Bound}$,
+    with $\Phi$ the forward functional and $\Psi$ the backward functional.
+
+    Start with $I_0=[0,1]$. At stage $s$, extend the current prefix to a
+    negative name $p$ of $I_s$. Every sufficiently large $n$ is a valid
+    bound for $\Phi(p)$, so $\Psi(p,n)$ names a point of $I_s$ for all
+    such $n$. Run the computations $\Psi(p,n)$ for $n$ larger than all
+    previously chosen numbers in parallel until one of them, say
+    $\Psi(p,n_s)$, produces an approximation with error less than
+    $|I_s|/4$. Its error ball misses at least one of the two outer closed
+    quarters of $I_s$. Preserve the finite input prefix used by this
+    computation, take a missed quarter as $I_{s+1}$, and enumerate its
+    complement in $[0,1]$.
+
+    The resulting name $p_\infty$ describes the singleton
+    $\bigcap_s I_s=\{x\}$. For every $s$, the approximation already
+    produced by $\Psi(p_\infty,n_s)$ rules out $x$. Since the $n_s$ are
+    strictly increasing, all sufficiently large $n_s$ are valid bounds
+    for $\Phi(p_\infty)$, a contradiction.
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-01T113033Z-0000-0003-0351-3058-32d151
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: ca2db8bfe355
+  decision:
+    date: 2026-12-02
+    by: ludovic
+    note: Entered in data/results/contributed.yaml with the diagonalization.
+- id: contrib-00-0003-0351-3058-0280bb-1
+  kind: result
+  status: done
+  date: 2026-12-02
+  origin: contributed
+  result:
+    type: implication
+    from: llpo.jump
+    to: wbwt2
+    over: w
+  argument: "LLPO' = BWT_2, hence the reduction is immediate by definition: given a BWT_2 solution n, the sequence constantly equal to n is a solution for WBWT_2"
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-02T115818Z-0000-0003-0351-3058-0280bb
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 4f2b7db07c38
+  decision:
+    date: 2026-12-02
+    by: ludovic
+    note: Entered as BWT₂ → WBWT₂ over sW (BWT₂ ≡sW LLPO′) in data/results/contributed.yaml.

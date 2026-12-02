@@ -82,6 +82,10 @@ test('properties', () => {
   has('Is SRT22 a cylinder?', { p: 'cylinder' });
   has('Is WKL Π¹₁-conservative?', { p: 'pi11-conservative' });
   has('Is RT22 Π11-conservative over RCA0 + BΣ2?', { type: 'prop' });
+  // a final period, and "fails" as a negation (the fact form of the review page)
+  has('Pi11-Bound is not closed under compositional product.', { type: 'prop', s: 'pi11bound', p: 'compose-closed', neg: true });
+  has('Pi11-Bound fails closed under compositional product', { type: 'prop', neg: true });
+  has('RT22 fails cone avoidance.', { type: 'prop', s: 'rt22', p: 'cone-avoidance', neg: true });
   const q = interpret(X, tokenize(X, 'Does RT12 admit cone avoidance?').toks, { search });
   assert.equal(answer(X, q).verdict, 'yes'); // Seetapun's theorem, for RT¹₂
   // a property of problems asked of a sentence: computably true = holds in every ω-model

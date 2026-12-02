@@ -88,7 +88,7 @@ const LEX = [
   [',|&|;', { role: 'list' }],
   ['\\?|!|\\.|:', { role: 'fill' }],
   // words
-  ['(?:does not|doesn\'t|do not|don\'t|did not|not|fails? to|never)', { role: 'not' }],
+  ['(?:does not|doesn\'t|do not|don\'t|did not|not|fails? to|fails?|never)', { role: 'not' }],
   ['implies|imply|implied|implying|entails?|yields?|gives?|then|is enough for|suffices for|is sufficient for|computes the solutions of', { role: 'op', kind: 'imp' }],
   ['(?:is |a |is a )?models? of|is a model of|satisfies(?= (?:all|every|the)? ?(?:of )?[a-z0-9]+ ?(?:\\?|$))', { role: 'op', kind: 'imp' }],
   ['implied by|follows from|is a consequence of|consequence of|is provable from|provable from|derivable from', { role: 'op', kind: 'le' }],
@@ -181,6 +181,8 @@ export function queryIndex(Z, { related } = {}) {
 
 // ---- tokens -------------------------------------------------------------------
 const isW = (c) => !!c && /[a-z0-9*'.]/.test(c);
+// the end of a word: a final period ends the sentence ("… compositional product.")
+const ends = (s, q) => !isW(s[q]) || (s[q] === '.' && !isW(s[q + 1]));
 const SYM = /[≤≥⩽⩾≦≧<>=→⇒⟹⟶⇔↔⟺≡⊢|+,&;?~≅]/;
 export function tokenize(X, raw) {
   const { s, map } = normalize(raw);
@@ -201,8 +203,8 @@ export function tokenize(X, raw) {
     const offer = (end, tok) => { if (end > p && (!best || end > best.end)) best = { ...tok, start: p, end }; };
     if (wordStart) {
       for (const [ph, i] of X.phrases.get(s.slice(p).split(' ')[0]) || [])
-        if (s.startsWith(ph, p) && !isW(s[p + ph.length])) { offer(p + ph.length, { role: 'stmt', i, exact: true }); break; }
-      for (const [f, k] of X.props) if (s.startsWith(f, p) && !isW(s[p + f.length])) { offer(p + f.length, { role: 'prop', p: k }); break; }
+        if (s.startsWith(ph, p) && ends(s, p + ph.length)) { offer(p + ph.length, { role: 'stmt', i, exact: true }); break; }
+      for (const [f, k] of X.props) if (s.startsWith(f, p) && ends(s, p + f.length)) { offer(p + f.length, { role: 'prop', p: k }); break; }
       // a reduction: after "over", before "reducible", "equivalent", "prove", "⊢", "+", or ending a comparison
       for (const [re, rid] of X.reds) {
         re.lastIndex = p;
