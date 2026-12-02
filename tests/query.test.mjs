@@ -69,6 +69,9 @@ test('implications, negations, ω-models, provability', () => {
   has('Does WKL imply LLPO constructively?', { x: 'wkl', y: 'llpo', r: 'bish' });
   // a problem reduction does not apply to sentences: RCA₀ instead
   has('Does ISig2 imply BSig2?', { x: 'isig2', y: 'bsig2', r: 'rca0' }, 'w');
+  // the last word of a name is not a reduction: WO(ω^ω^ω), not WO(ω^ω) over ω-models
+  has('Does ACA0 imply wo-omega-omega-omega', { x: 'aca', y: 'wo-omega-omega-omega', r: 'rca0' });
+  has('Does RT22 imply WKL omega', { x: 'rt22', y: 'wkl', r: 'omega' });
 });
 
 test('properties', () => {
@@ -81,6 +84,14 @@ test('properties', () => {
   has('Is RT22 Π11-conservative over RCA0 + BΣ2?', { type: 'prop' });
   const q = interpret(X, tokenize(X, 'Does RT12 admit cone avoidance?').toks, { search });
   assert.equal(answer(X, q).verdict, 'yes'); // Seetapun's theorem, for RT¹₂
+  // a property of problems asked of a sentence: computably true = holds in every ω-model
+  const v = (t) => answer(X, interpret(X, tokenize(X, t).toks, { search })).verdict;
+  assert.equal(v('Is BΣ2 computably true?'), 'yes');
+  assert.equal(v('Is WO(ω^ω^ω) computably true?'), 'yes');
+  assert.equal(v('Is ACA0 computably true?'), 'no');
+  // a Π¹₁ sentence that RCA₀ does not prove is not Π¹₁-conservative over it
+  assert.equal(v('Is PΣ1 Π11-conservative?'), 'no');
+  assert.equal(v('Is WO(ω^ω) Π11-conservative?'), 'no');
 });
 
 test('first-order and deterministic parts', () => {

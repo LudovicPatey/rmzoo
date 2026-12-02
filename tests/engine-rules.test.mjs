@@ -184,6 +184,38 @@ test('conservation: a statement conservative over the base proves no new sentenc
   assert.equal(st(z, 'rca0', 'wkl', 'aca'), 'open'); // ACA₀ is not a Π¹₁ sentence
 });
 
+test('cons-unprovable: a Π¹₁ sentence the base does not prove is not Π¹₁-conservative, nor what implies it', () => {
+  const z = buildZoo({
+    reductions: [{ id: 'rca0', domain: 'all', conservation: true, finerThan: [] }],
+    properties: [{ id: 'cons', closedUnder: 'rca0', direction: 'down', fromConservation: { base: 'base', class: 'Pi11' } }],
+    statements: [{ id: 'base', kind: 'sentence', base: true }, { id: 'wo', kind: 'sentence', form: 'uPi03' },
+      { id: 'psig1', kind: 'sentence', firstOrder: true }, { id: 'aca', kind: 'sentence' }, { id: 'atr', kind: 'sentence' }],
+    results: [
+      { type: 'separation', from: 'base', to: 'wo', over: 'rca0' },
+      { type: 'separation', from: 'base', to: 'psig1', over: 'rca0' },
+      { type: 'separation', from: 'base', to: 'atr', over: 'rca0' },
+      { type: 'implication', from: 'aca', to: 'wo', over: 'rca0' },
+    ],
+  });
+  assert.equal(pv(z, 'cons', 'wo'), false);
+  assert.equal(pv(z, 'cons', 'psig1'), false);
+  assert.equal(pv(z, 'cons', 'aca'), false); // prop-down
+  assert.equal(pv(z, 'cons', 'atr'), undefined); // ATR₀ is not a Π¹₁ sentence
+});
+
+test('omega-fo: a Π¹₁ sentence holds in every ω-model, a Π¹₂ one need not', () => {
+  const z = buildZoo({
+    reductions: [{ id: 'omega', domain: 'all', omegaModels: true, finerThan: [] }],
+    properties: [],
+    statements: [{ id: 'base', kind: 'sentence', base: true }, { id: 'wo', kind: 'sentence', form: 'uPi03' },
+      { id: 'p11', kind: 'sentence', form: 'Pi11' }, { id: 'p12', kind: 'sentence', form: 'Pi12' }],
+    results: [],
+  });
+  assert.equal(st(z, 'omega', 'base', 'wo'), 'implies');
+  assert.equal(st(z, 'omega', 'base', 'p11'), 'implies');
+  assert.equal(st(z, 'omega', 'base', 'p12'), 'open');
+});
+
 test('prop-bottom: a computably true problem is below every problem over c', () => {
   const z = buildZoo({
     reductions: [{ id: 'c', domain: 'problems', finerThan: [] }],

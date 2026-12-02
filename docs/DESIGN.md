@@ -182,7 +182,10 @@ reductions: RCA₀* is the bottom over RCA₀*, RCA₀ and ω-models; RCA₀ is 
 bottom over RCA₀ and ω-models but is a genuine statement over RCA₀* (equivalent
 to IΣ⁰₁). Computability-theoretic reductions have no named bottom; being
 "computably true" is a property. `firstOrder: true` marks arithmetical statements true in ℕ, which
-hold in every ω-model, so every statement ω-implies them.
+hold in every ω-model, so every statement ω-implies them. So do the sentences whose `form` is within
+Π¹₁ (WO(ω^ω), a ∀Σ⁰₂ sentence): a true ∀X θ(X) with θ arithmetical holds of every set of an
+ω-model. Asked of a sentence, "computably true" (a property of problems) is read through its
+characterization: RCA₀ implies the sentence over ω-models.
 
 **Weihrauch operations.** Problems obtained from others by the operations of
 the Weihrauch algebra are statements with `op` (`jump`, `par` for the
@@ -377,7 +380,9 @@ RCA₀, RCA₀* or PA for those base statements); S may repeat B as a conjunct
 (`bsig2-coh`), which changes nothing. Their values are read from the conservation results (conservation for a larger class gives
 it, failure for a smaller class refutes it), the base system has the property over
 itself, and they pass down implications, so WKL₀ + GP²₂ conservative over BΣ⁰₂ makes
-GP²₂ so. Other conservation results (∀Π⁰₃, ∀Π⁰₄, over RCA₀* or IΣ⁰₃) stay in the results.
+GP²₂ so. A sentence whose `form` is in the class and that the base system does not prove
+fails the property (rule cons-unprovable), and so does every statement implying it: PΣ⁰₁ and
+WO(ω^ω) are not Π¹₁-conservative over RCA₀. Other conservation results (∀Π⁰₃, ∀Π⁰₄, over RCA₀* or IΣ⁰₃) stay in the results.
 
 **Concepts** (`data/concepts.yaml`) define the words statement definitions use
 (coloring, homogeneous set, stable coloring, tree and path, cohesive set, DNC
@@ -526,13 +531,14 @@ Rules:
 |------|------|--------|
 | refl | — | `I(R,a,a)` |
 | base | b is base | `I(R,a,b)` |
-| ω-first-order | b first-order, R = ω-like | `I(R,a,b)` |
+| ω-first-order | b first-order or of a `form` within Π¹₁, R = ω-like | `I(R,a,b)` |
 | conj-elim / conj-intro | conjunctions | `I(R,a+b,a)`, `I(R,x,a)∧I(R,x,b) ⇒ I(R,x,a+b)` |
 | trans | `I(R,a,b)`, `I(R,b,c)` | `I(R,a,c)` |
 | coarsen | `I(R',a,b)`, R' finer than R | `I(R,a,b)` |
 | base-lift | `I(R',a,B)`, `I(R,a,b)`, R' finer than R, B the base system of R (RCA₀ over RCA₀*) | `I(R',a,b)` |
 | prop-down / prop-up | `Has(p,a)`, `I(Rp,a,b)` | `Has(p,b)` (and dually for `Lacks`) |
 | prop-sep | `Has(p,a)`, `Lacks(p,b)` | `N(Rp,a,b)` |
+| cons-unprovable | `N(Rp,B,s)`, p with `fromConservation: {base: B, class: Γ}`, the `form` of s in Γ | `Lacks(p,s)` |
 | prop-equiv | `Has(p,a)`, a ≡ b over Rp, p a Weihrauch property | `Has(p,b)` (and for `Lacks`) |
 | prop-self | `I(Rp,a,op(a))` / `N(Rp,a,op(a))`, p with `selfOp` op | `Has(p,a)` / `Lacks(p,a)`; a cited value gives the `I` or `N` |
 | prop-op | o = op(a…), op in `opHas` (or in `opKeeps` and the arguments have p) | `Has(p,o)` |

@@ -11,7 +11,7 @@ import { fillBases, resultBases } from './bases.js';
 import { bibtex } from './bibtex.js';
 import { surname, fullName } from './names.js';
 import { relatedIndex, relatedStatements } from './related.js';
-import { queryIndex, tokenize, interpret, answer, complete, redText, stmtText } from './query.js';
+import { queryIndex, tokenize, interpret, answer, complete, redText, stmtText, sentenceReading } from './query.js';
 import { createCommunity } from './community.js';
 import { personBadges, personCredits } from './badges.js';
 import { KINDS, STATUS_NAMES, reviewStatus, itemResults, resultKey } from './review.js';
@@ -771,8 +771,18 @@ function propertyPanel(p, s) {
       : prop.closedUnder ? `Preserved downwards under ${esc(Z.R[Z.ridx.get(prop.closedUnder)].name)}:
       if a statement has it, so does every statement it implies; if A has it and B does not, A does not imply B.`
       : 'Preserved by no reduction (it cannot be iterated to build models): it is only related to the other properties.'}</p>
-    ${e ? `<ul class="proof">${proofHtml(Z.proof({ t: 'P', p, s, v: e.v }))}</ul>`
-      : `<div class="verdict open">Not known whether ${L(s)} has this property.</div>`}`);
+    ${sentencePropHtml(p, s) || (e ? `<ul class="proof">${proofHtml(Z.proof({ t: 'P', p, s, v: e.v }))}</ul>`
+      : `<div class="verdict open">Not known whether ${L(s)} has this property.</div>`)}`);
+}
+// a property of problems asked of a sentence, read through its characterization (computably
+// true: the base implies it over ω-models)
+function sentencePropHtml(p, s) {
+  const via = sentenceReading(Z, p, s);
+  if (!via) return '';
+  const R = Z.R[via.r], c = Z.status(via.r, via.b, s);
+  const head = `<p class="small muted">${L(s)} is a sentence: read as ${L(via.b)} implies it over ${esc(R.name)}.</p>`;
+  if (c !== 'implies' && c !== 'separated') return `${head}<div class="verdict open">Not known whether ${L(s)} holds in every model of ${L(via.b)} over ${esc(R.name)}.</div>`;
+  return `${head}<ul class="proof">${proofHtml(Z.proof({ t: c === 'implies' ? 'I' : 'N', r: via.r, a: via.b, b: s }))}</ul>`;
 }
 
 // ============================================================================

@@ -13,7 +13,7 @@ export const RULES = {
   direct: 'Published result',
   refl: 'Reflexivity',
   base: 'Everything implies the base theory of the reduction',
-  'omega-fo': 'First-order statements hold in every ω-model',
+  'omega-fo': 'First-order statements, and more generally (true) Π¹₁ sentences, hold in every ω-model',
   'conj-elim': 'A conjunction implies its conjuncts',
   'conj-intro': 'Implying every conjunct implies the conjunction',
   trans: 'Transitivity',
@@ -37,6 +37,7 @@ export const RULES = {
   'strengthen-right': 'Strengthening the conclusion',
   conservation: 'Conservation: the conclusion has the right syntactic form and is not provable from the base',
   'cons-base': 'A base system is conservative over itself',
+  'cons-unprovable': 'A sentence of the class that the base does not prove: adding it is not conservative for that class',
   'prop-equiv': 'A Weihrauch property is invariant under equivalence (the same Weihrauch degree, or strong degree for strong properties)',
   'prop-self': 'A problem has this property exactly when it is above the corresponding operation applied to itself (idempotent: P × P ≤W P; parallelizable: P̂ ≤W P; closed under compositional product: P ⋆ P ≤W P)',
   'prop-below': 'A problem reducible to one with this property has a weaker one (a problem computably reducible to a first-order problem has solutions computable from its instances): a problem failing the weaker one is not reducible to it',
@@ -210,6 +211,9 @@ export function buildZoo(raw) {
   conjParts.forEach((parts, k) => parts.forEach((p) => conjOf[p].push(k)));
 
   const formOf = (i) => S[i].form || (S[i].firstOrder ? 'arith' : null);
+  // true Π¹₁ sentences (first-order ones included) hold in every ω-model: ∀X θ(X) with θ
+  // arithmetical holds of every set, and θ is absolute for ω-models
+  const piOneOne = (i) => S[i].firstOrder || (CLASS_MEMBERS.Pi11 || []).includes(formOf(i));
   // conservation results: base index -> [{x, cls, ri}]
   const consByBase = new Map();
   raw.results.forEach((res, ri) => {
@@ -301,7 +305,7 @@ export function buildZoo(raw) {
       if (isBaseAt(b, r)) for (let a = 0; a < n; a++) addIc(r, a, b, C.base, 0);
     if (R[r].omegaModels)
       for (let b = 0; b < n; b++)
-        if (S[b].firstOrder) for (let a = 0; a < n; a++) addIc(r, a, b, C['omega-fo'], 0);
+        if (piOneOne(b)) for (let a = 0; a < n; a++) addIc(r, a, b, C['omega-fo'], 0);
     if (R[r].conjunction)
       conjParts.forEach((parts, k) => parts.forEach((p) => addIc(r, k, p, C['conj-elim'], 0)));
   }
@@ -766,6 +770,15 @@ export function buildZoo(raw) {
       if (first) for (const x of charSeeds(false)) if (x.r === r) addNc(r, x.b, x.s, C['prop-base'], x.ri);
       for (;;) {
         // a failure of a property defined by an operation: P does not imply op(P)
+        // conservation properties: a sentence of the class that the base does not prove
+        // is not conservative over it (and neither is what implies it: prop-down)
+        raw.properties.forEach((prop, p) => {
+          const fc = prop.fromConservation;
+          if (!fc || ridx.get(prop.closedUnder) !== r || !sidx.has(fc.base)) return;
+          const b = sidx.get(fc.base), cls = CLASS_MEMBERS[fc.class] || [];
+          for (let s = 0; s < n; s++)
+            if (!P[p].has(s) && cls.includes(formOf(s)) && N[r].has(key(b, s))) setP(p, s, false, { rule: 'cons-unprovable', prem: [fN(r, b, s)] });
+        });
         raw.properties.forEach((prop, p) => {
           if (!prop.selfOp || ridx.get(prop.closedUnder) !== r) return;
           for (const [s, { v, just: j }] of P[p]) if (!v) {

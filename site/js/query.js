@@ -210,9 +210,12 @@ export function tokenize(X, raw) {
         if (!m) continue;
         const end = p + m[0].length, rest = s.slice(end);
         const pv = prev();
+        // the last word of a statement's name is not a reduction ("wo-omega-omega-omega" is
+        // WO(ω^ω^ω), not WO(ω^ω) over ω-models)
+        const inName = chunk >= 0 && X.exact.has(key(s.slice(chunk, end)));
         const ctx = pv?.role === 'over'
           || /^\s?(?:reducible|reduces?|reduction|equivalent|equiv|implies|implication|proves?|provable|⊢|\|-|\+|plus|models?\b)/.test(rest)
-          || (m[0].length > 1 && toks.some((t) => t.role === 'op' || t.role === 'prove') && /^[\s?.!]*$/.test(rest));
+          || (m[0].length > 1 && !inName && toks.some((t) => t.role === 'op' || t.role === 'prove') && /^[\s?.!]*$/.test(rest));
         if (ctx) offer(end, { role: 'red', r: rid });
       }
     }
@@ -341,11 +344,32 @@ export function interpret(X, toks, { search, r: r0 } = {}) {
   return { type: 'display', ids, exact };
 }
 
+// a property of problems characterized by an implication from the base (computably true:
+// RCA₀ implies it over ω-models) read for a sentence through that implication: {r, b} or null
+export function sentenceReading(Z, p, s) {
+  const prop = Z.raw.properties[p];
+  if (prop.domain !== 'problems' || Z.S[s].kind === 'problem' || !prop.baseImplication) return null;
+  const r = Z.ridx.get(prop.baseImplication);
+  if (r === undefined) return null;
+  const rid = Z.R[r].id;
+  // the base of the fewest reductions (RCA₀ rather than RCA₀*, both bottoms over ω-models)
+  const size = (x) => (x.base === true ? Infinity : Array.isArray(x.base) && x.base.includes(rid) ? x.base.length : -1);
+  let b = -1;
+  Z.S.forEach((x, i) => { if (size(x) >= 0 && (b < 0 || size(x) < size(Z.S[b]))) b = i; });
+  return b < 0 ? null : { r, b };
+}
+
 // the answer: verdict yes | no | open | na, and the two statuses
 export function answer(X, q) {
   const Z = X.Z;
   if (q.type === 'prop') {
     const e = Z.prop(q.p, q.s);
+    const via = sentenceReading(Z, q.p, q.s);
+    if (via) {
+      const c = Z.status(via.r, via.b, q.s);
+      const v = c === 'implies' ? true : c === 'separated' ? false : undefined;
+      return { verdict: v === undefined ? 'open' : (v !== !!q.neg ? 'yes' : 'no'), via };
+    }
     const dom = Z.raw.properties[q.p].domain === 'problems' && Z.S[q.s].kind !== 'problem';
     const v = dom ? 'na' : !e ? 'open' : (e.v !== q.neg ? 'yes' : 'no');
     return { verdict: v };

@@ -346,6 +346,10 @@
   name: Well-orderedness of ω^ω
   kind: sentence
   tags: ["well-orders"]
+  aliases: [ "WO(ω^ω)" ]
+  # no descending sequence: ∀X (X is not a descending sequence), a ∀Σ⁰₂ sentence
+  # (Kołodziejczyk, Wong and Yokoyama 2020, introduction), within ∀Π⁰₃
+  form: uPi03
   definition: "The ordinal $\\omega^\\omega$ (in its standard notation) is well ordered. Not provable in $\\mathsf{WKL}_0$: $\\omega^\\omega$ is the proof-theoretic ordinal of $\\mathsf{RCA}_0$ and $\\mathsf{WKL}_0$."
   refs: [ { ref: simpson2009, role: rm, loc: "Theorem IX.5.4, Theorem X.3.20" } ]
 
@@ -686,6 +690,8 @@
   kind: sentence
   tags: [ well-orders ]
   aliases: [ "WO(ω^ω^ω)" ]
+  # ∀Σ⁰₂, like every statement of well-foundedness of a computable order
+  form: uPi03
   definition: >
     The ordinal $\omega^{\omega^\omega}$ (in the standard notation system for ordinals below $\varepsilon_0$) is
     well ordered: there is no descending sequence through it. Over $\mathsf{RCA}_0$ it is equivalent to
