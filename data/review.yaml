@@ -140445,3 +140445,25 @@
     date: 2026-12-02
     by: ludovic
     note: Entered as BWT₂ → WBWT₂ over sW (BWT₂ ≡sW LLPO′) in data/results/contributed.yaml.
+- id: contrib-00-0003-0351-3058-c47f19-1
+  kind: result
+  status: accepted
+  date: 2026-12-06
+  origin: contributed
+  result:
+    type: implication
+    from: aca-prime
+    to: wkl-jj
+    over: w
+  argument: Follows from the fact that ACA' uniformly computes lim^{(n)} for all n
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-06T230959Z-0000-0003-0351-3058-c47f19
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 37175312b430
+  decision:
+    date: 2026-12-08
+    by: ludovic
+    note: WKL ≤W lim, so WKL″ ≤W lim‴, and ACA′ computes the third jump of the input.

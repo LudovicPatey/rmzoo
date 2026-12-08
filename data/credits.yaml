@@ -81,3 +81,7 @@
 - { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: fact, date: 2026-12-01, message: 2026-12-01T111416Z-0000-0003-0351-3058-2155e9, note: "Π¹₁-Bound is not closed under compositional product (Soldà and Valenti, Theorem 7.16); the fact form now accepts “fails …” and a final period." }
 - { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: fact, date: 2026-12-01, message: 2026-12-01T113033Z-0000-0003-0351-3058-32d151, note: "IVT ≰W Π¹₁-Bound (his diagonalization)." }
 - { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: fact, date: 2026-12-02, message: 2026-12-02T115818Z-0000-0003-0351-3058-0280bb, note: "WBWT₂ ≤sW BWT₂ ≡sW LLPO′." }
+- { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: fact, date: 2026-12-06, message: 2026-12-06T230959Z-0000-0003-0351-3058-c47f19, note: "WKL″ ≤W ACA′." }
+- { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: source, date: 2026-12-07, message: 2026-12-07T111238Z-0000-0003-0351-3058-b4d8f4, note: "IVT ≡sW C_I: Brattka and Gherardi 2011, Theorem 6.2 (not 5.2)." }
+- { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: source, date: 2026-12-07, message: 2026-12-07T123950Z-0000-0003-0351-3058-91e9f4, note: "WKL ≰W IVT: precise references in Brattka, Le Roux, Miller and Pauly (Corollary 4.10, Theorem 7.1, Theorem 9.3)." }
+- { orcid: 0000-0003-0351-3058, name: Manlio Valenti, kind: source, date: 2026-12-07, message: 2026-12-07T161207Z-0000-0003-0351-3058-7dd80e, note: "BCT₁ ≡W C_ℕ: also cited from Brattka and Gherardi 2011, Theorem 5.2." }

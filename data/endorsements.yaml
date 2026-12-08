@@ -125,3 +125,17 @@ endorsements:
   - { result: property|pi11bound|first-order||true, orcid: 0000-0003-0351-3058, date: 2026-12-01 }
   - { result: separation|cn|sort|w|, orcid: 0000-0003-0351-3058, date: 2026-12-01 }
   - { result: "implication|rt23|srt23|sw,rca0star|", orcid: 0000-0003-0351-3058, date: 2026-12-02 }
+  - { result: equivalence|bct0.jump|bct2|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: equivalence|bct1|cn|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: equivalence|ivt|ci|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: equivalence|pi01g|bct2|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: implication|bct2|gen1|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: implication|pi01g|gen1|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: implication|wkl|ivt|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: property|bct1|first-order||true, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: property|bct2|strongly-parallelizable||true, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: property|coh|computable-fop||true, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: separation|ci|cn|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: separation|cn|ci|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: separation|gen1|pi01g|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: separation|ivt|wkl|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
