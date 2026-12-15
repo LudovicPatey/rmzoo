@@ -139,3 +139,14 @@ endorsements:
   - { result: separation|cn|ci|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
   - { result: separation|gen1|pi01g|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
   - { result: separation|ivt|wkl|w|, orcid: 0000-0003-0351-3058, date: 2026-12-07 }
+  - { result: equivalence|bct1.jump|bct3|sw|, orcid: 0000-0003-0351-3058, date: 2026-12-08 }
+  - { result: property|pi11-cn|first-order||true, orcid: 0000-0003-0351-3058, date: 2026-12-10 }
+  - { result: property|tj|delta2-basis||true, orcid: 0000-0003-0351-3058, date: 2026-12-10 }
+  - { result: separation|ucnn|nha|w|, orcid: 0000-0003-0351-3058, date: 2026-12-10 }
+  - { result: implication|sort|ci|w|, orcid: 0000-0003-0351-3058, date: 2026-12-11 }
+  - { result: implication|ivt|kn|w|, orcid: 0000-0003-0351-3058, date: 2026-12-13 }
+  - { result: property|lpo|computable-det||false, orcid: 0000-0003-0351-3058, date: 2026-12-13 }
+  - { result: property|lpo|finite-codomain||true, orcid: 0000-0003-0351-3058, date: 2026-12-13 }
+  - { result: property|wkl|computable-det||true, orcid: 0000-0003-0351-3058, date: 2026-12-13 }
+  - { result: implication|sigma11-c2|llpo.jump|w|, orcid: 0000-0003-0351-3058, date: 2026-12-14 }
+  - { result: implication|tcn|rt12|w|, orcid: 0000-0003-0351-3058, date: 2026-12-14 }

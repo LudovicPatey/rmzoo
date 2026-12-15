@@ -140467,3 +140467,47 @@
     date: 2026-12-08
     by: ludovic
     note: WKL ≤W lim, so WKL″ ≤W lim‴, and ACA′ computes the third jump of the input.
+- id: contrib-00-0003-0351-3058-77c4cc-1
+  kind: result
+  status: accepted
+  date: 2026-12-08
+  origin: contributed
+  result:
+    type: separation
+    from: wkl-jj
+    to: aca-prime
+    over: c
+  argument: "I'd say folklore: by relativizing the low basis theorem, we obtain that WKL'' always has a solution that does not compute 0'''"
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-08T090803Z-0000-0003-0351-3058-77c4cc
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 6565345f68b8
+  decision:
+    date: 2026-12-15
+    by: ludovic
+    note: "ACA′ ≰c WKL″: by the low basis theorem relative to ∅″, a ∅″-computable infinite tree has a path P with P′ ≤T ∅‴, so P does not compute ∅‴, the solution of the computable instance (∅, 3) of ACA′."
+- id: contrib-00-0003-0351-3058-174f93-1
+  kind: result
+  status: accepted
+  date: 2026-12-08
+  origin: contributed
+  result:
+    type: implication
+    from: cn.jump
+    to: stcn
+    over: w
+  argument: "A much simpler reduction than the one currently in the database: sTC_N reduces to LPO*TC_N. C_N' computes both LPO and TC_N and is closed under compositional product."
+  contributor:
+    orcid: 0000-0003-0351-3058
+    name: Manlio Valenti
+  contribution: 2026-12-08T100515Z-0000-0003-0351-3058-174f93
+  reasons:
+    - "contributed by a researcher: check the source before accepting"
+  proposed: 96bdd60ddaf7
+  decision:
+    date: 2026-12-15
+    by: ludovic
+    note: sTC_ℕ ≤W LPO ⋆ TC_ℕ ≤W C_ℕ′ ⋆ C_ℕ′ ≡W C_ℕ′ (C_ℕ′ is closed under compositional product, Brattka, Hölzl and Kuyper 2017).
