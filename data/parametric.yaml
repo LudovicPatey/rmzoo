@@ -68,3 +68,10 @@
   facts:
     - { type: implication, from: pi11-cn, to: "cn{rep('.jump', n)}", over: w }
     - { type: separation, from: "cn{rep('.jump', n)}", to: pi11-cn, over: w }
+
+- id: brattkaetal2019-bft-wkl
+  text: 'For all $n \ge 3$, $\mathsf{CC}_n \equiv_\mathrm{sW} \mathsf{BFT}_n \equiv_\mathrm{sW} \mathsf{BFT}_\infty \equiv_\mathrm{sW} \mathsf{WKL} \equiv_\mathrm{sW} \mathsf{C}_{[0,1]}$.'
+  refs: [ { ref: brattkaetal2019, loc: Theorem 6.2 } ]
+  params: { n: [3, 6] }
+  facts:
+    - { type: equivalence, from: 'bft{n}', to: wkl, over: sw }

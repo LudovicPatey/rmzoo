@@ -4,3 +4,6 @@
 - { type: separation, from: ci, to: ci.x.llpo, over: w, refs: [ { ref: brattkaetal2019, loc: Proposition 9.1 } ] }
 - { type: implication, from: pcc, to: llpo.fin, over: sw, refs: [ { ref: brattkaetal2019, loc: Proposition 9.2 } ] }
 - { type: separation, from: ci, to: ci.x.ci, over: w, refs: [ { ref: brattkaetal2019, loc: Theorem 9.3 } ] }
+- { type: equivalence, from: bft1, to: ivt, over: sw, refs: [ { ref: brattkaetal2019, loc: Corollary 4.10 } ] }
+- { type: equivalence, from: bft2, to: wkl, over: sw, refs: [ { ref: brattkaetal2019, loc: "Theorem 7.1 (BFT₂ ≡sW C_[0,1]) and Fact 2.6 (C_[0,1] ≡sW WKL)" } ] }
+- { type: property, statement: bft1, property: idempotent, value: false, refs: [ { ref: brattkaetal2019, loc: Corollary 9.4 } ] }

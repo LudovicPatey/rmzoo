@@ -1681,3 +1681,13 @@
     The Weihrauch degree of RD does not depend on the universal test, since RD_U ≡W LAY_V for all universal U
     and V (Theorem 5.4), and neither does the strong Weihrauch degree of LAY (Proposition 5.2); but RD_V ≰sW LAY_U
     (Proposition 5.5).
+
+- id: fp2-atr2-aw
+  question: 'Is $\mathsf{FP}(\Sigma^0_2)$ arithmetically Weihrauch reducible to $\mathsf{ATR}_2$?'
+  formal: [{from: atr2, to: fp2w, over: aw}]
+  asked:
+    - {ref: suzukiyokoyama2024, loc: Question 8.1 (1)}
+  statements: [fp2w, atr2]
+  context: >
+    $\mathsf{ATR}_2 <_\mathrm{W} \mathsf{FP}(\Sigma^0_2)$ [@suzukiyokoyama2024]: $\mathsf{FP}(\Sigma^0_2)$ is
+    parallelizable while $\mathsf{ATR}_2 \times \mathsf{ATR}_2 \not\le_\mathrm{W} \mathsf{ATR}_2$.

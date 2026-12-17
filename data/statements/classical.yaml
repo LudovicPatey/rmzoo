@@ -928,6 +928,7 @@
     - FP
     - FP0
     - FP₀
+  caution: 'The reverse-mathematics schema of Avigad; the Weihrauch problem of Suzuki and Yokoyama for positive Σ⁰₂ operators is [[fp2w]].'
   phrases:
     - fixed points of positive arithmetic operators
   definition: >
